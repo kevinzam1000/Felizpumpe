@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hoy te celebramos, Wicho | 21 Años</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #0b0b0d;
+      --border: #222226;
+      --gold: #f5c518;
+      --gold-dim: rgba(245, 197, 24, 0.15);
+      --text: #ffffff;
+      --muted: #9ca3af;
+      --spotify: #1db954;
+      --accent: #f5c518;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 430px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Indicador de progreso superior */
+    .progress-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .progress-dot {
+      height: 4px;
+      flex: 1;
+      background: #1f1f23;
+      border-radius: 99px;
+      transition: background 0.35s ease;
+    }
+
+    .progress-dot.active {
+      background: var(--gold);
+    }
+
+    /* Tarjeta principal estilo Pase VIP */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .screen {
+      display: none;
+      animation: fadeSlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-1deg); }
+      40% { transform: translateX(8px) rotate(1deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .shake {
+      animation: shake 0.45s ease;
+    }
+
+    @keyframes cumbiaPulse {
+      0% { border-color: #00f5d4; box-shadow: 0 0 25px rgba(0, 245, 212, 0.25); }
+      33% { border-color: #ff007f; box-shadow: 0 0 25px rgba(255, 0, 127, 0.25); }
+      66% { border-color: #f5c518; box-shadow: 0 0 25px rgba(245, 197, 24, 0.25); }
+      100% { border-color: #00f5d4; box-shadow: 0 0 25px rgba(0, 245, 212, 0.25); }
+    }
+
+    .cumbia-mode {
+      animation: cumbiaPulse 1.4s infinite linear;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(245, 197, 24, 0.35);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 99px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    h1 span {
+      color: var(--gold);
+      display: block;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .big-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.5rem;
+      font-weight: 700;
+      line-height: 1;
+      background: linear-gradient(180deg, #fff6cc 0%, #f5c518 60%, #b8860b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 10px 0 18px;
+    }
+
+    /* Botones */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      transition: transform 0.15s ease, filter 0.2s ease, background 0.3s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #000000;
+      box-shadow: 0 8px 24px rgba(245, 197, 24, 0.25);
+    }
+
+    .btn-outline {
+      background: #141417;
+      color: #ffffff;
+      border: 1px solid #2b2b31;
+      margin-top: 10px;
+    }
+
+    .btn-spotify {
+      background: var(--spotify);
+      color: #000000;
+      box-shadow: 0 8px 24px rgba(29, 185, 84, 0.3);
+    }
+
+    /* Caja de carta */
+    .letter-box {
+      background: #111114;
+      border: 1px solid #242429;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .letter-box p {
+      color: #e5e7eb;
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    .letter-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .toast-counter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #141418;
+      border: 1px dashed #33333a;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .toast-text {
+      font-size: 0.84rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .btn-mini {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border: 1px solid rgba(245, 197, 24, 0.4);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Selector musical */
+    .vibe-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .vibe-btn {
+      background: #121215;
+      border: 1px solid #26262c;
+      color: #fff;
+      padding: 14px 16px;
+      border-radius: 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      transition: all 0.25s ease;
+    }
+
+    .vibe-btn strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .vibe-btn span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .vibe-btn.selected {
+      border-color: var(--accent);
+      background: #18181d;
+    }
+
+    .vibe-quote {
+      background: #111114;
+      border-left: 3px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.88rem;
+      color: #f3f4f6;
+      margin-bottom: 20px;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Portada Playlist */
+    .playlist-cover {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      background: radial-gradient(circle at top right, #2a2105, #09090b 70%);
+      border: 1px solid #2c2614;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .playlist-tag {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(245, 197, 24, 0.4);
+      color: var(--gold);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 99px;
+      letter-spacing: 1px;
+    }
+
+    .playlist-cover h3 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+
+    .playlist-cover small {
+      color: var(--gold);
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .prank-reveal-box {
+      display: none;
+      background: #161206;
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .prank-reveal-box h3 {
+      color: var(--gold);
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-container">
+    <!-- Barra de progreso -->
+    <div class="progress-bar">
+      <div class="progress-dot active" id="dot-1"></div>
+      <div class="progress-dot" id="dot-2"></div>
+      <div class="progress-dot" id="dot-3"></div>
+      <div class="progress-dot" id="dot-4"></div>
+      <div class="progress-dot" id="dot-5"></div>
+    </div>
+
+    <div class="card" id="main-card">
+      
+      <!-- PANTALLA 1: BIENVENIDA -->
+      <div class="screen active" id="screen-1">
+        <div class="badge">🎟️ PASE VIP • 28 DE DICIEMBRE</div>
+        <h1>Hoy te celebramos, <span>Wicho</span></h1>
+        <div class="big-number">21</div>
+        <p>Luis, hoy se cumplen 21 vueltas al sol y no podía pasar desapercibido. Pasa al frente que esto apenas arranca.</p>
+        <button class="btn btn-gold" onclick="startParty()">🎉 Vamos a la fiesta</button>
+      </div>
+
+      <!-- PANTALLA 2: LA BROMA DEL VIAJE -->
+      <div class="screen" id="screen-2">
+        <div class="badge">🎁 SORPRESA DE CUMPLEAÑOS</div>
+        <h2 id="prank-title">Por tus 21 años, te ganaste un viaje todo pagado...</h2>
+        <p id="prank-desc">Vuelo redondo, hotel todo incluido y barra libre para celebrar como se debe este 28 de diciembre.</p>
+
+        <div class="prank-reveal-box" id="prank-reveal">
+          <h3>¡A te creas, Cachorro! 😂</h3>
+          <p style="color:#fff; margin-bottom:0; font-weight:600;">¡Que más rápidooo se hace tarde! Pero los 21 sí son reales, felicidades cabrón. 🔥</p>
+        </div>
+
+        <button class="btn btn-gold" id="btn-claim" onclick="triggerPrank()">✈️ Reclamar mi viaje</button>
+        <button class="btn btn-gold" id="btn-after-prank" style="display:none;" onclick="goToScreen(3)">Ya pues, siguiente →</button>
+      </div>
+
+      <!-- PANTALLA 3: LA CARTA Y EL BRINDIS -->
+      <div class="screen" id="screen-3">
+        <div class="badge">✍️ PARA EL WICHO</div>
+        <h2>Feliz cumple, carnal</h2>
+        <div class="letter-box">
+          <p><strong>¡Feliz cumpleaños número 21, Luis!</strong></p>
+          <p>Que este nuevo año venga cargado de pura cosa buena, salud, billete, metas cumplidas y un chingo de momentos chingones.</p>
+          <p>Gracias por la amistad y por siempre estar al tiro. Hoy se festeja en grande como te lo mereces.</p>
+        </div>
+
+        <div class="toast-counter">
+          <span class="toast-text" id="toast-msg">🥂 Brindis echados: 0</span>
+          <button class="btn-mini" onclick="addToast()">+ Echar trago</button>
+        </div>
+
+        <button class="btn btn-gold" onclick="goToScreen(4)">Súbele a la música →</button>
+      </div>
+
+      <!-- PANTALLA 4: RITUAL MUSICAL -->
+      <div class="screen" id="screen-4">
+        <div class="badge">🎛️ AMBIENTE DE FIESTA</div>
+        <h2>Elige el modo del Wicho</h2>
+        <p style="margin-bottom:14px;">Toca cada estilo para calentar motores antes de abrir tu playlist:</p>
+
+        <div class="vibe-grid">
+          <button class="vibe-btn selected" onclick="setVibe('potrillo', this)">
+            <div>
+              <strong>🥃 Modo El Potrillo</strong>
+              <span>Alejandro Fernández • Para brindar</span>
+            </div>
+            <span>🤠</span>
+          </button>
+
+          <button class="vibe-btn" onclick="setVibe('conejo', this)">
+            <div>
+              <strong>🐰 Modo Conejo Malo</strong>
+              <span>Bad Bunny &amp; Reggaetón • Perreo</span>
+            </div>
+            <span>🔥</span>
+          </button>
+
+          <button class="vibe-btn" onclick="setVibe('tecladista', this)">
+            <div>
+              <strong>🎹 Modo Tecladista</strong>
+              <span>Alfredo El Pulpo &amp; Nelson Kanzela</span>
+            </div>
+            <span>💃</span>
+          </button>
+        </div>
+
+        <div class="vibe-quote" id="vibe-quote">
+          "Para brindar como se debe y cantar a todo pulmón por esos 21."
+        </div>
+
+        <button class="btn btn-gold" onclick="goToScreen(5)">Ir a tu playlist →</button>
+      </div>
+
+      <!-- PANTALLA 5: SPOTIFY -->
+      <div class="screen" id="screen-5">
+        <div class="badge">🎧 SOUNDTRACK OFICIAL</div>
+        <h2>Tu regalo musical</h2>
+
+        <div class="playlist-cover">
+          <span class="playlist-tag">EDICIÓN 21</span>
+          <small>PLAYLIST EXCLUSIVA</small>
+          <h3>Wicho Fest: Vol. 21</h3>
+        </div>
+
+        <p>Armada especialmente para ti: desde <strong>El Potrillo</strong> y <strong>Bad Bunny</strong>, hasta el cumbión sabroso de <strong>Nelson Kanzela</strong> y <strong>La Chica Angelical</strong> de Alfredo El Pulpo.</p>
+
+        <a id="spotify-btn" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="btn btn-spotify">
+          🎵 Abrir Playlist en Spotify
+        </a>
+
+        <button class="btn btn-outline" onclick="fireConfetti()">🎊 Aventar más confeti</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 👇 AQUÍ PEGAS EL LINK DE SPOTIFY EN CUANTO LO TENGAS:
+    const SPOTIFY_PLAYLIST_URL = "https://open.spotify.com";
+    // =========================================================
+
+    document.getElementById("spotify-btn").href = SPOTIFY_PLAYLIST_URL;
+
+    let toastCount = 0;
+    const toastPhrases = [
+      "¡Por los 21, Cachorro!",
+      "¡Salud con El Potrillo de fondo!",
+      "¡Que suene La Chica Angelical!",
+      "¡Hasta abajo con el Conejo Malo!",
+      "¡Otro más que hoy no se trabaja!"
+    ];
+
+    function goToScreen(num) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + num).classList.add('active');
+
+      for (let i = 1; i <= 5; i++) {
+        const dot = document.getElementById('dot-' + i);
+        dot.classList.toggle('active', i <= num);
+      }
+
+      if (num !== 4) {
+        document.getElementById('main-card').classList.remove('cumbia-mode');
+      }
+    }
+
+    function startParty() {
+      fireConfetti();
+      goToScreen(2);
+    }
+
+    function triggerPrank() {
+      const card = document.getElementById('main-card');
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+
+      document.getElementById('prank-title').style.display = 'none';
+      document.getElementById('prank-desc').style.display = 'none';
+      document.getElementById('btn-claim').style.display = 'none';
+
+      document.getElementById('prank-reveal').style.display = 'block';
+      document.getElementById('btn-after-prank').style.display = 'inline-flex';
+      fireConfetti();
+    }
+
+    function addToast() {
+      toastCount++;
+      const phrase = toastPhrases[toastCount % toastPhrases.length];
+      document.getElementById('toast-msg').textContent = `🥂 (${toastCount}) ${phrase}`;
+    }
+
+    function setVibe(mode, btn) {
+      document.querySelectorAll('.vibe-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+
+      const card = document.getElementById('main-card');
+      const quote = document.getElementById('vibe-quote');
+      card.classList.remove('cumbia-mode');
+
+      if (mode === 'potrillo') {
+        document.documentElement.style.setProperty('--accent', '#f5c518');
+        quote.textContent = '"Para brindar como se debe y cantar a todo pulmón por esos 21."';
+      } else if (mode === 'conejo') {
+        document.documentElement.style.setProperty('--accent', '#ef4444');
+        quote.textContent = '"Porque hoy se perrea hasta el suelo y la noche apenas empieza."';
+      } else if (mode === 'tecladista') {
+        document.documentElement.style.setProperty('--accent', '#00f5d4');
+        card.classList.add('cumbia-mode');
+        quote.textContent = '"¡Súbele a Alfredo El Pulpo y Nelson Kanzela! Que suene La Chica Angelical, Cachorro."';
+      }
+    }
+
+    // Motor ligero de confeti en Canvas
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function fireConfetti() {
+      const colors = ['#f5c518', '#ffffff', '#1db954', '#00f5d4', '#ff007f'];
+      for (let i = 0; i < 95; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height * 0.55,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 0.85) * 16,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          alpha: 1
+        });
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.35; // gravedad
+        p.rotation += p.vRot;
+        p.alpha -= 0.012;
+
+        if (p.alpha <= 0) {
+          particles.splice(idx, 1);
+          return;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+    animateConfetti();
+  </script>
+</body>
+</html>

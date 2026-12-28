@@ -10,14 +10,15 @@
   <style>
     :root {
       --bg: #000000;
-      --card: #0b0b0d;
-      --border: #222226;
-      --gold: #f5c518;
-      --gold-dim: rgba(245, 197, 24, 0.15);
+      --card: #080b10;
+      --border: #1b2432;
+      --blue: #38bdf8;
+      --blue-strong: #0284c7;
+      --blue-dim: rgba(56, 189, 248, 0.14);
       --text: #ffffff;
-      --muted: #9ca3af;
+      --muted: #94a3b8;
       --spotify: #1db954;
-      --accent: #f5c518;
+      --accent: #38bdf8;
     }
 
     * {
@@ -66,13 +67,13 @@
     .progress-dot {
       height: 4px;
       flex: 1;
-      background: #1f1f23;
+      background: #17202e;
       border-radius: 99px;
       transition: background 0.35s ease;
     }
 
     .progress-dot.active {
-      background: var(--gold);
+      background: var(--blue);
     }
 
     /* Tarjeta principal estilo Pase VIP */
@@ -83,7 +84,7 @@
       padding: 32px 24px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95);
       transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
     }
 
@@ -130,10 +131,10 @@
     }
 
     @keyframes cumbiaPulse {
-      0% { border-color: #00f5d4; box-shadow: 0 0 25px rgba(0, 245, 212, 0.25); }
-      33% { border-color: #ff007f; box-shadow: 0 0 25px rgba(255, 0, 127, 0.25); }
-      66% { border-color: #f5c518; box-shadow: 0 0 25px rgba(245, 197, 24, 0.25); }
-      100% { border-color: #00f5d4; box-shadow: 0 0 25px rgba(0, 245, 212, 0.25); }
+      0% { border-color: #00f5d4; box-shadow: 0 0 28px rgba(0, 245, 212, 0.28); }
+      33% { border-color: #38bdf8; box-shadow: 0 0 28px rgba(56, 189, 248, 0.28); }
+      66% { border-color: #6366f1; box-shadow: 0 0 28px rgba(99, 102, 241, 0.28); }
+      100% { border-color: #00f5d4; box-shadow: 0 0 28px rgba(0, 245, 212, 0.28); }
     }
 
     .cumbia-mode {
@@ -144,9 +145,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--gold-dim);
-      border: 1px solid rgba(245, 197, 24, 0.35);
-      color: var(--gold);
+      background: var(--blue-dim);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--blue);
       font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 1.5px;
@@ -165,7 +166,7 @@
     }
 
     h1 span {
-      color: var(--gold);
+      color: var(--blue);
       display: block;
     }
 
@@ -188,7 +189,7 @@
       font-size: 4.5rem;
       font-weight: 700;
       line-height: 1;
-      background: linear-gradient(180deg, #fff6cc 0%, #f5c518 60%, #b8860b 100%);
+      background: linear-gradient(180deg, #e0f2fe 0%, #38bdf8 55%, #0369a1 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin: 10px 0 18px;
@@ -216,16 +217,16 @@
       transform: scale(0.97);
     }
 
-    .btn-gold {
-      background: var(--gold);
+    .btn-blue {
+      background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
       color: #000000;
-      box-shadow: 0 8px 24px rgba(245, 197, 24, 0.25);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
     }
 
     .btn-outline {
-      background: #141417;
+      background: #0f1520;
       color: #ffffff;
-      border: 1px solid #2b2b31;
+      border: 1px solid #233044;
       margin-top: 10px;
     }
 
@@ -237,15 +238,15 @@
 
     /* Caja de carta */
     .letter-box {
-      background: #111114;
-      border: 1px solid #242429;
+      background: #0c111a;
+      border: 1px solid #1d283a;
       border-radius: 16px;
       padding: 20px;
       margin-bottom: 18px;
     }
 
     .letter-box p {
-      color: #e5e7eb;
+      color: #e2e8f0;
       font-size: 0.94rem;
       margin-bottom: 12px;
     }
@@ -258,8 +259,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #141418;
-      border: 1px dashed #33333a;
+      background: #0e1420;
+      border: 1px dashed #29384f;
       border-radius: 14px;
       padding: 12px 16px;
       margin-bottom: 18px;
@@ -267,14 +268,14 @@
 
     .toast-text {
       font-size: 0.84rem;
-      color: var(--gold);
+      color: var(--blue);
       font-weight: 600;
     }
 
     .btn-mini {
-      background: var(--gold-dim);
-      color: var(--gold);
-      border: 1px solid rgba(245, 197, 24, 0.4);
+      background: var(--blue-dim);
+      color: var(--blue);
+      border: 1px solid rgba(56, 189, 248, 0.4);
       padding: 8px 14px;
       border-radius: 10px;
       font-weight: 800;
@@ -291,8 +292,8 @@
     }
 
     .vibe-btn {
-      background: #121215;
-      border: 1px solid #26262c;
+      background: #0c111a;
+      border: 1px solid #1d283a;
       color: #fff;
       padding: 14px 16px;
       border-radius: 14px;
@@ -318,16 +319,16 @@
 
     .vibe-btn.selected {
       border-color: var(--accent);
-      background: #18181d;
+      background: #111927;
     }
 
     .vibe-quote {
-      background: #111114;
+      background: #0c111a;
       border-left: 3px solid var(--accent);
       padding: 12px 14px;
       border-radius: 0 12px 12px 0;
       font-size: 0.88rem;
-      color: #f3f4f6;
+      color: #f1f5f9;
       margin-bottom: 20px;
       min-height: 62px;
       display: flex;
@@ -339,8 +340,8 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 16px;
-      background: radial-gradient(circle at top right, #2a2105, #09090b 70%);
-      border: 1px solid #2c2614;
+      background: radial-gradient(circle at top right, #082f49, #070a10 72%);
+      border: 1px solid #163d5c;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -353,9 +354,9 @@
       position: absolute;
       top: 14px;
       right: 14px;
-      background: rgba(0, 0, 0, 0.7);
-      border: 1px solid rgba(245, 197, 24, 0.4);
-      color: var(--gold);
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--blue);
       font-size: 0.68rem;
       font-weight: 800;
       padding: 4px 10px;
@@ -370,22 +371,22 @@
     }
 
     .playlist-cover small {
-      color: var(--gold);
+      color: var(--blue);
       font-weight: 600;
       font-size: 0.8rem;
     }
 
     .prank-reveal-box {
       display: none;
-      background: #161206;
-      border: 1px solid var(--gold);
+      background: #071422;
+      border: 1px solid var(--blue);
       border-radius: 16px;
       padding: 18px;
       margin-bottom: 18px;
     }
 
     .prank-reveal-box h3 {
-      color: var(--gold);
+      color: var(--blue);
       font-size: 1.35rem;
       font-weight: 900;
       margin-bottom: 6px;
@@ -414,7 +415,7 @@
         <h1>Hoy te celebramos, <span>Wicho</span></h1>
         <div class="big-number">21</div>
         <p>Luis, hoy se cumplen 21 vueltas al sol y no podía pasar desapercibido. Pasa al frente que esto apenas arranca.</p>
-        <button class="btn btn-gold" onclick="startParty()">🎉 Vamos a la fiesta</button>
+        <button class="btn btn-blue" onclick="startParty()">🎉 Vamos a la fiesta</button>
       </div>
 
       <!-- PANTALLA 2: LA BROMA DEL VIAJE -->
@@ -428,8 +429,8 @@
           <p style="color:#fff; margin-bottom:0; font-weight:600;">¡Que más rápidooo se hace tarde! Pero los 21 sí son reales, felicidades cabrón. 🔥</p>
         </div>
 
-        <button class="btn btn-gold" id="btn-claim" onclick="triggerPrank()">✈️ Reclamar mi viaje</button>
-        <button class="btn btn-gold" id="btn-after-prank" style="display:none;" onclick="goToScreen(3)">Ya pues, siguiente →</button>
+        <button class="btn btn-blue" id="btn-claim" onclick="triggerPrank()">✈️ Reclamar mi viaje</button>
+        <button class="btn btn-blue" id="btn-after-prank" style="display:none;" onclick="goToScreen(3)">Ya pues, siguiente →</button>
       </div>
 
       <!-- PANTALLA 3: LA CARTA Y EL BRINDIS -->
@@ -447,7 +448,7 @@
           <button class="btn-mini" onclick="addToast()">+ Echar trago</button>
         </div>
 
-        <button class="btn btn-gold" onclick="goToScreen(4)">Súbele a la música →</button>
+        <button class="btn btn-blue" onclick="goToScreen(4)">Súbele a la música →</button>
       </div>
 
       <!-- PANTALLA 4: RITUAL MUSICAL -->
@@ -486,7 +487,7 @@
           "Para brindar como se debe y cantar a todo pulmón por esos 21."
         </div>
 
-        <button class="btn btn-gold" onclick="goToScreen(5)">Ir a tu playlist →</button>
+        <button class="btn btn-blue" onclick="goToScreen(5)">Ir a tu playlist →</button>
       </div>
 
       <!-- PANTALLA 5: SPOTIFY -->
@@ -515,7 +516,7 @@
   <script>
     // =========================================================
     // 👇 AQUÍ PEGAS EL LINK DE SPOTIFY EN CUANTO LO TENGAS:
-    const SPOTIFY_PLAYLIST_URL = "https://open.spotify.com";
+    const SPOTIFY_PLAYLIST_URL = "https://open.spotify.com/playlist/5Sz8rKln9qvoVnsO3Zfn9s?si=WQ3D9i6gRQuP6Ck89nvWtQ";
     // =========================================================
 
     document.getElementById("spotify-btn").href = SPOTIFY_PLAYLIST_URL;
@@ -578,10 +579,10 @@
       card.classList.remove('cumbia-mode');
 
       if (mode === 'potrillo') {
-        document.documentElement.style.setProperty('--accent', '#f5c518');
+        document.documentElement.style.setProperty('--accent', '#38bdf8');
         quote.textContent = '"Para brindar como se debe y cantar a todo pulmón por esos 21."';
       } else if (mode === 'conejo') {
-        document.documentElement.style.setProperty('--accent', '#ef4444');
+        document.documentElement.style.setProperty('--accent', '#6366f1');
         quote.textContent = '"Porque hoy se perrea hasta el suelo y la noche apenas empieza."';
       } else if (mode === 'tecladista') {
         document.documentElement.style.setProperty('--accent', '#00f5d4');
@@ -603,7 +604,7 @@
     resizeCanvas();
 
     function fireConfetti() {
-      const colors = ['#f5c518', '#ffffff', '#1db954', '#00f5d4', '#ff007f'];
+      const colors = ['#38bdf8', '#0284c7', '#ffffff', '#00f5d4', '#818cf8'];
       for (let i = 0; i < 95; i++) {
         particles.push({
           x: canvas.width / 2,
